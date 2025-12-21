@@ -1,10 +1,12 @@
 D:\NetBeansProjects\jakartaMissions\src\main\java\com\jakartaudbl\jakartamissions\beans\UtilisateurBean.java
 D:\NetBeansProjects\jakartaMissions\src\main\java\com\jakartaudbl\jakartamissions\JakartaRestConfiguration.java
 D:\NetBeansProjects\jakartaMissions\src\main\java\com\jakartaudbl\jakartamissions\business\LieuEntrepriseBean.java
+D:\NetBeansProjects\jakartaMissions\src\main\java\com\jakartaudbl\jakartamissions\business\SessionManager.java
 D:\NetBeansProjects\jakartaMissions\src\main\java\com\jakartaudbl\jakartamissions\beans\NavigationBean.java
 D:\NetBeansProjects\jakartaMissions\src\main\java\com\jakartaudbl\jakartamissions\beans\welcomeBeans.java
 D:\NetBeansProjects\jakartaMissions\src\main\java\com\jakartaudbl\jakartamissions\entities\Lieu.java
 D:\NetBeansProjects\jakartaMissions\src\main\java\com\jakartaudbl\jakartamissions\beans\LieuBean.java
+D:\NetBeansProjects\jakartaMissions\src\main\java\com\jakartaudbl\jakartamissions\business\SessionControlFilter.java
 D:\NetBeansProjects\jakartaMissions\src\main\java\com\jakartaudbl\jakartamissions\resources\JakartaEE10Resource.java
 D:\NetBeansProjects\jakartaMissions\src\main\java\com\jakartaudbl\jakartamissions\entities\Utilisateur.java
 D:\NetBeansProjects\jakartaMissions\src\main\java\com\jakartaudbl\jakartamissions\business\UtilisateurEntrepriseBean.java

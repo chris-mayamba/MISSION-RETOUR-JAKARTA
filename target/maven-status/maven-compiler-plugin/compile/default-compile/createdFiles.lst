@@ -1,10 +1,12 @@
 com\jakartaudbl\jakartamissions\beans\NavigationBean.class
-com\jakartaudbl\jakartamissions\business\LieuEntrepriseBean.class
 com\jakartaudbl\jakartamissions\business\UtilisateurEntrepriseBean.class
-com\jakartaudbl\jakartamissions\JakartaRestConfiguration.class
 com\jakartaudbl\jakartamissions\entities\Lieu.class
+com\jakartaudbl\jakartamissions\business\SessionControlFilter.class
+com\jakartaudbl\jakartamissions\business\LieuEntrepriseBean.class
+com\jakartaudbl\jakartamissions\JakartaRestConfiguration.class
 com\jakartaudbl\jakartamissions\beans\LieuBean.class
 com\jakartaudbl\jakartamissions\resources\JakartaEE10Resource.class
 com\jakartaudbl\jakartamissions\beans\UtilisateurBean.class
 com\jakartaudbl\jakartamissions\entities\Utilisateur.class
+com\jakartaudbl\jakartamissions\business\SessionManager.class
 com\jakartaudbl\jakartamissions\beans\welcomeBeans.class

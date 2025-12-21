@@ -1,58 +1,89 @@
 <?xml version='1.0' encoding='UTF-8' ?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
-    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:h="http://xmlns.jcp.org/jsf/html"
-      xmlns:f="jakarta.faces.html">
-    <head>
-        <title>Selamat datang</title>
-
-        <!-- Intégration de Bootstrap -->
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"/>
-
-    </head>
-    <body class="d-flex justify-content-center align-items-center vh-100 bg-light">
-
-        <div class="container text-center p-4 shadow bg-white rounded" style="max-width: 400px;">
-            <!-- Drapeau de l'Indonésie avec bordure -->
-            <img src="https://upload.wikimedia.org/wikipedia/commons/9/9f/Flag_of_Indonesia.svg" 
-                 alt="Drapeau Indonésie" 
-                 class="img-fluid mb-3 border border-1 border-secondary rounded" 
-                 style="width: 150px;"/>
-
-            <h4 class="mb-2">Bienvenu en Indonesie</h4>
-
-            <h:form>
-
-
-                <!-- Bouton Commencer -->
-                <h:commandButton value="Découvrir" action="home" 
-                                 styleClass="btn btn-danger w-100"/>
-                <a href="pages/ajoute_utilisateur.xhtml">Créer un compte</a>
-
-            </h:form>
-
-
-        </div>
-
-        <!-- Bootstrap JS (nécessaire si vous utilisez des composants interactifs comme modals, tooltips, etc.) -->
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-
-    </body>
-</html>
-<!-- comment 
-<html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:h="jakarta.faces.html">
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
     <h:head>
-        <title>Selamat datang</title>
+        <title>Connexion - Jakarta Missions</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"/>
+        <style>
+            body {
+                background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            }
+            .login-card {
+                border: none;
+                border-radius: 1rem;
+                box-shadow: 0 1rem 3rem rgba(0,0,0,0.175);
+                overflow: hidden;
+            }
+            .login-header {
+                background: linear-gradient(to right, #dc3545, #ff6b6b);
+                padding: 2rem;
+                text-align: center;
+                color: white;
+            }
+            .flag-icon {
+                width: 80px;
+                height: auto;
+                border: 3px solid white;
+                border-radius: 4px;
+                box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.15);
+            }
+        </style>
     </h:head>
-    <h:body>
-        <h3>Bienvenu en Indonesie :</h3>
-        <h:graphicImage library="images" name="img_indonesie.png" />
-        
-        <h:form>
-            <h:commandButton value="Découvrir" action="home"/>
-        </h:form>
+    <h:body class="d-flex align-items-center min-vh-100">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-5 col-lg-4">
+                    <div class="card login-card">
+                        <div class="login-header">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/9/9f/Flag_of_Indonesia.svg" 
+                                 alt="Drapeau Indonésie" 
+                                 class="flag-icon mb-3"/>
+                            <h4 class="fw-bold mb-0">Selamat Datang</h4>
+                            <p class="mb-0 opacity-75">Bienvenue en Indonésie</p>
+                        </div>
+                        <div class="card-body p-4 p-md-5">
+                            <h:form>
+                                <h:messages globalOnly="true" styleClass="alert alert-danger list-unstyled text-center mb-4" />
+                                
+                                <div class="mb-3">
+                                    <label class="form-label text-secondary fw-semibold">Email</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light border-end-0"><i class="bi bi-envelope text-muted"></i></span>
+                                        <h:inputText id="email" value="#{welcomeBean.email}" class="form-control border-start-0 ps-0" required="true" requiredMessage="L'email est requis"/>
+                                    </div>
+                                    <h:message for="email" styleClass="text-danger small mt-1"/>
+                                </div>
+
+                                <div class="mb-4">
+                                    <label class="form-label text-secondary fw-semibold">Mot de passe</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light border-end-0"><i class="bi bi-lock text-muted"></i></span>
+                                        <h:inputSecret id="password" value="#{welcomeBean.password}" class="form-control border-start-0 ps-0" required="true" requiredMessage="Le mot de passe est requis"/>
+                                    </div>
+                                    <h:message for="password" styleClass="text-danger small mt-1"/>
+                                </div>
+
+                                <div class="d-grid gap-2">
+                                    <h:commandButton 
+                                        value="Découvrir" 
+                                        action="#{welcomeBean.sAuthentifier()}" 
+                                        styleClass="btn btn-danger btn-lg shadow-sm fw-bold"
+                                        />
+                                </div>
+                                
+                                <div class="text-center mt-4">
+                                    <p class="text-muted small mb-0">Pas encore de compte ?</p>
+                                    <a href="ajoute_utilisateur.xhtml" class="text-danger fw-bold text-decoration-none">Créer un compte</a>
+                                </div>
+                            </h:form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     </h:body>
 </html>
--->

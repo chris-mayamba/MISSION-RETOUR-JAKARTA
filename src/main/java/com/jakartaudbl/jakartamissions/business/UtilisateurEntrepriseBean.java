@@ -16,8 +16,10 @@ import org.mindrot.jbcrypt.BCrypt;
 @LocalBean
 @Stateless
 public class UtilisateurEntrepriseBean {
+
     @PersistenceContext
     private EntityManager em;
+
     @Transactional
     public void ajouterUtilisateurEntreprise(String username, String email, String password, String description) {
         // Vérifier si l'username ou l'email existent déjà
@@ -28,13 +30,16 @@ public class UtilisateurEntrepriseBean {
         Utilisateur utilisateur = new Utilisateur(username, email, hashedPassword, description);
         em.persist(utilisateur);
     }
+
     //Méthode pour vérifier un mot de passe 
     public boolean verifierMotDePasse(String password, String hashedPassword) {
         return BCrypt.checkpw(password, hashedPassword);
     }
+
     public List<Utilisateur> listerTousLesUtilisateurs() {
         return em.createQuery("SELECT u FROM Utilisateur u", Utilisateur.class).getResultList();
     }
+
     @Transactional
     public void supprimerUtilisateur(Long id) {
         Utilisateur utilisateur = em.find(Utilisateur.class, id);
@@ -42,9 +47,11 @@ public class UtilisateurEntrepriseBean {
             em.remove(utilisateur);
         }
     }
+
     public Utilisateur trouverUtilisateurParId(Long id) {
         return em.find(Utilisateur.class, id);
     }
+
     public Utilisateur trouverUtilisateurParEmail(String email) {
         try {
             return em.createQuery("SELECT u FROM Utilisateur u WHERE u.email = :email", Utilisateur.class)
@@ -54,6 +61,7 @@ public class UtilisateurEntrepriseBean {
             return null;
         }
     }
+
     public Utilisateur trouverUtilisateurParUsername(String username) {
         try {
             return em.createQuery("SELECT u FROM Utilisateur u WHERE u.username = :username", Utilisateur.class)
@@ -62,5 +70,18 @@ public class UtilisateurEntrepriseBean {
         } catch (Exception e) {
             return null;
         }
+    }
+
+    public Utilisateur authentifier(String email, String password) {
+        Utilisateur utilisateur = this.trouverUtilisateurParEmail(email);
+        if (utilisateur != null && this.verifierMotDePasse(password, utilisateur.getPassword())) {
+            return utilisateur;
+        }
+        return null;
+    }
+
+    @Transactional
+    public void modifierUtilisateur(Utilisateur utilisateur) {
+        em.merge(utilisateur);
     }
 }

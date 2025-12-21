@@ -1,0 +1,138 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+    <h:head>
+        <title>Mon Profil - Jakarta Missions</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"/>
+        <style>
+            .profile-header {
+                background: linear-gradient(to right, #dc3545, #ff6b6b);
+                color: white;
+                padding: 3rem 0 5rem;
+                margin-bottom: 0;
+            }
+            .avatar-circle {
+                width: 130px;
+                height: 130px;
+                background-color: white;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 4rem;
+                color: #dc3545;
+                margin: -65px auto 1rem;
+                border: 6px solid white;
+                box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.15);
+                position: relative;
+                z-index: 10;
+            }
+        </style>
+    </h:head>
+    <h:body class="bg-light">
+        <f:metadata>
+            <f:viewAction action="#{utilisateurBean.chargerProfil}" />
+        </f:metadata>
+
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-danger shadow-sm">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="#{request.contextPath}/home.xhtml">
+                    <i class="bi bi-arrow-left me-2"></i> Retour
+                </a>
+                <span class="navbar-brand mx-auto fw-bold">
+                    Jakarta Missions
+                </span>
+                <h:form class="d-flex">
+                     <h:commandLink action="#{utilisateurBean.deconnexion}" styleClass="btn btn-outline-light btn-sm" immediate="true">
+                        <i class="bi bi-box-arrow-right me-1"></i> Déconnexion
+                    </h:commandLink>
+                </h:form>
+            </div>
+        </nav>
+
+        <div class="container my-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    
+                    <div class="card shadow-lg border-0 overflow-hidden">
+                        <div class="profile-header text-center">
+                            <h2 class="fw-bold mb-0">Mon Profil</h2>
+                            <p class="opacity-75">Gérez vos informations personnelles</p>
+                        </div>
+                        
+                        <div class="avatar-circle">
+                            <i class="bi bi-person-fill"></i>
+                        </div>
+
+                        <div class="card-body p-5 pt-2">
+                            <h:form>
+                                <h:messages globalOnly="true" styleClass="alert alert-info list-unstyled mb-4" errorClass="alert alert-danger" infoClass="alert alert-success" />
+                                
+                                <div class="row g-3 mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold text-secondary">Nom d'utilisateur</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-light"><i class="bi bi-person"></i></span>
+                                            <h:inputText value="#{utilisateurBean.username}" styleClass="form-control bg-light" readonly="true" />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold text-secondary">Adresse Email</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-light"><i class="bi bi-envelope"></i></span>
+                                            <h:inputText value="#{utilisateurBean.email}" styleClass="form-control bg-light" readonly="true" />
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-4">
+                                    <label class="form-label fw-semibold text-secondary">Description / Bio</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="bi bi-card-text"></i></span>
+                                        <h:inputTextarea value="#{utilisateurBean.description}" styleClass="form-control" rows="3" />
+                                    </div>
+                                </div>
+                                
+                                <hr class="my-4 text-secondary opacity-25"/>
+                                <h5 class="mb-3 text-danger"><i class="bi bi-shield-lock me-2"></i>Sécurité</h5>
+                                
+                                <div class="row g-3 mb-4">
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold text-secondary">Nouveau mot de passe</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="bi bi-key"></i></span>
+                                            <h:inputSecret value="#{utilisateurBean.editPassword}" styleClass="form-control" />
+                                        </div>
+                                        <div class="form-text">Laisser vide pour conserver l'actuel.</div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold text-secondary">Confirmer le mot de passe</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="bi bi-check-lg"></i></span>
+                                            <h:inputSecret value="#{utilisateurBean.editConfirmPassword}" styleClass="form-control" />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="d-grid">
+                                    <h:commandButton action="#{utilisateurBean.modifierProfil}" value="Enregistrer les modifications" styleClass="btn btn-danger btn-lg shadow-sm" />
+                                </div>
+                            </h:form>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-4 text-muted">
+                        <small>&copy; 2025 Jakarta Missions. Tous droits réservés.</small>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+        
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    </h:body>
+</html>
