@@ -55,6 +55,9 @@ public class LieuEntrepriseBean {
     public Lieu trouverLieuParId(int id) {
         return em.find(Lieu.class, id);
     }
+    public Lieu getLieuById(int id){
+        return em.find(Lieu.class, id);
+    }
 }
 
     // Add business logic below. (Right-click in editor and choose

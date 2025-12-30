@@ -20,17 +20,36 @@
                 font-size: 2rem;
                 color: #dc3545;
             }
+            .navbar-brand-custom {
+                font-size: 1.8rem;
+                letter-spacing: 1px;
+            }
+            @media (max-width: 768px) {
+                .navbar-brand-custom {
+                    font-size: 1.4rem;
+                }
+                .navbar-brand-custom img {
+                    width: 35px;
+                    height: 23px;
+                }
+            }
         </style>
     </h:head>
     <h:body class="bg-light">
 
         <!-- Navbar -->
-        <nav class="navbar navbar-expand-lg navbar-dark bg-danger shadow-sm">
-            <div class="container position-relative">
-                <a class="navbar-brand fw-bold position-absolute top-50 start-50 translate-middle fs-2" href="#">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/9/9f/Flag_of_Indonesia.svg" alt="Flag" width="45" height="30" class="d-inline-block align-text-top me-2 border border-white"/>
-                    Jakarta Missions
-                </a>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-danger shadow-sm py-3">
+            <div class="container">
+                <div class="d-flex align-items-center w-100 justify-content-center">
+                    <a class="navbar-brand navbar-brand-custom fw-bold d-flex align-items-center" href="#">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/9/9f/Flag_of_Indonesia.svg" 
+                             alt="Flag" 
+                             width="45" 
+                             height="30" 
+                             class="me-3 border border-white"/>
+                        Jakarta Missions
+                    </a>
+                </div>
             </div>
         </nav>
 
@@ -121,6 +140,16 @@
                                     </div>
                                 </div>
                             </div>
+                            <div class="col-md-4">
+                                <div class="card h-100 border-0 shadow-sm hover-shadow transition-all text-center p-4">
+                                    <div class="card-body">
+                                        <i class="bi bi-map feature-icon mb-3 d-block"></i>
+                                        <h5 class="card-title">Visite</h5>
+                                        <p class="card-text text-muted small">Explorer la ville</p>
+                                        <h:commandButton styleClass="btn btn-outline-danger w-100 mt-3" value="Visiter" action="#{navigationBean.voirVisite()}" />
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </h:form>
 
@@ -138,6 +167,4 @@
         <!-- Bootstrap JS -->
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     </h:body>
-
 </html>
-

@@ -17,20 +17,32 @@ import java.io.IOException;
 @RequestScoped
 
 public class NavigationBean {
-    
-    public void voirApropos(){
-        try{
-            FacesContext.getCurrentInstance().getExternalContext().redirect("pages/a_propos.xhtml");
-        } catch(IOException e){
+
+    private void redirection(String destination) {
+        try {
+            FacesContext.getCurrentInstance().getExternalContext().redirect(destination);
+        } catch (IOException e) {
             e.printStackTrace();
         }
     }
-    
-    public void voirLieu(){
-        try{
-            FacesContext.getCurrentInstance().getExternalContext().redirect("pages/lieu.xhtml");
-        }catch(IOException e){
+
+    public void voirApropos() {
+        try {
+            FacesContext.getCurrentInstance().getExternalContext().redirect("pages/a_propos.xhtml");
+        } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+
+    public void voirLieu() {
+        try {
+            FacesContext.getCurrentInstance().getExternalContext().redirect("pages/lieu.xhtml");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void voirVisite() {
+        this.redirection("pages/visite.xhtml");
     }
 }
